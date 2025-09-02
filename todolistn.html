@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Dark Theme</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #2a2a2a;
+            --bg-card: #1e1e1e;
+            --bg-hover: #262626;
+            --primary: #fbbf24;
+            --primary-dark: #f59e0b;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --text-muted: #737373;
+            --border: #2a2a2a;
+            --border-light: #3a3a3a;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-hover: #f8fafc;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent: #10b981;
+            --danger: #ef4444;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-light: #cbd5e1;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            padding: 8px 0;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-primary);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+        }
+
+        .list-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .list-item.active {
+            background: var(--primary);
+            color: var(--bg-primary);
+        }
+
+        .list-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .list-icon {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-count {
+            font-size: 12px;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .list-item.active .task-count {
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--bg-primary);
+        }
+
+        .new-list-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: transparent;
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .new-list-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .main-content {
+            background: var(--bg-primary);
+            padding: 32px 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .date-info {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .month-day {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .greeting {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-hover);
+        }
+
+        .add-task-container {
+            margin-bottom: 32px;
+        }
+
+        .task-input {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            font-size: 16px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .task-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+        }
+
+        .task-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .task-list {
+            space-y: 8px;
+        }
+
+        .task-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .task-item:hover {
+            border-color: var(--border-light);
+            background: var(--bg-hover);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+        }
+
+        .task-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-light);
+            border-radius: 50%;
+            margin-top: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-checkbox:hover {
+            border-color: var(--primary);
+        }
+
+        .task-checkbox.checked {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .task-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-text {
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .task-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .task-date {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .task-tag {
+            font-size: 11px;
+            background: var(--primary);
+            color: var(--bg-primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .task-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 16px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .action-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .right-sidebar {
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .calendar {
+            margin-bottom: 32px;
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .calendar-nav {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: var(--radius);
+        }
+
+        .calendar-nav:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day.header {
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .calendar-day.other-month {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .calendar-day.today {
+            background: var(--primary);
+            color: var(--bg-primary);
+            font-weight: 600;
+        }
+
+        .calendar-day:hover:not(.header):not(.today) {
+            background: var(--bg-hover);
+        }
+
+        .stats-section {
+            margin-top: 32px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+
+        .filter-tab {
+            flex: 1;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-radius: calc(var(--radius) - 2px);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .filter-tab.active {
+            background: var(--primary);
+            color: var(--bg-primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar,
+            .right-sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <button class="theme-toggle" id="themeToggle">🌓</button>
+    
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">TaskFlow</div>
+            </div>
+
+            <div class="section-title">My Lists</div>
+            <div class="list-item active">
+                <div class="list-content">
+                    <div class="list-icon">📋</div>
+                    <span>All Tasks</span>
+                </div>
+                <div class="task-count" id="allCount">0</div>
+            </div>
+            <div class="list-item">
+                <div class="list-content">
+                    <div class="list-icon">🏠</div>
+                    <span>Personal</span>
+                </div>
+                <div class="task-count" id="personalCount">0</div>
+            </div>
+            <div class="list-item">
+                <div class="list-content">
+                    <div class="list-icon">💼</div>
+                    <span>Work</span>
+                </div>
+                <div class="task-count" id="workCount">0</div>
+            </div>
+
+            <button class="new-list-btn">
+                <span>+</span>
+                <span>New List</span>
+            </button>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="date-info">
+                    <div class="month-day" id="monthDay">Nov 4</div>
+                </div>
+                <div class="greeting" id="greeting">Good Evening.</div>
+                <div class="subtitle">What's your plan for today?</div>
+            </div>
+
+            <div class="add-task-container">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    class="task-input" 
+                    placeholder="Add Todo"
+                    maxlength="200"
+                />
+            </div>
+
+            <div class="task-list" id="taskList">
+                <div class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <div>No tasks yet. Add one above to get started!</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-sidebar">
+            <div class="calendar">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prevMonth">‹</button>
+                    <h3 id="currentMonth">2024 Nov</h3>
+                    <button class="calendar-nav" id="nextMonth">›</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated by JS -->
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="section-title">Sort Method</div>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">None</button>
+                    <button class="filter-tab" data-filter="date">Date</button>
+                </div>
+                <div class="filter-tabs" style="margin-top: 8px;">
+                    <button class="filter-tab">Tag</button>
+                    <button class="filter-tab">Name</button>
+                    <button class="filter-tab">Priority</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class TaskFlowApp {
+            constructor() {
+                this.tasks = [];
+                this.currentDate = new Date();
+                this.init();
+            }
+
+            init() {
+                this.updateDateTime();
+                this.generateCalendar();
+                this.bindEvents();
+                this.render();
+                
+                // Update time every minute
+                setInterval(() => this.updateDateTime(), 60000);
+            }
+
+            bindEvents() {
+                const taskInput = document.getElementById('taskInput');
+                const themeToggle = document.getElementById('themeToggle');
+                
+                taskInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.addTask();
+                });
+
+                themeToggle.addEventListener('click', this.toggleTheme);
+
+                // Calendar navigation
+                document.getElementById('prevMonth').addEventListener('click', () => {
+                    this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+                    this.generateCalendar();
+                });
+
+                document.getElementById('nextMonth').addEventListener('click', () => {
+                    this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+                    this.generateCalendar();
+                });
+            }
+
+            updateDateTime() {
+                const now = new Date();
+                const monthDay = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                const hour = now.getHours();
+                
+                let greeting;
+                if (hour < 12) greeting = 'Good Morning.';
+                else if (hour < 17) greeting = 'Good Afternoon.';
+                else greeting = 'Good Evening.';
+
+                document.getElementById('monthDay').textContent = monthDay;
+                document.getElementById('greeting').textContent = greeting;
+            }
+
+            generateCalendar() {
+                const year = this.currentDate.getFullYear();
+                const month = this.currentDate.getMonth();
+                const today = new Date();
+                
+                document.getElementById('currentMonth').textContent = 
+                    `${year} ${this.currentDate.toLocaleDateString('en-US', { month: 'short' })}`;
+
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const startDate = new Date(firstDay);
+                startDate.setDate(startDate.getDate() - firstDay.getDay());
+
+                const calendarGrid = document.getElementById('calendarGrid');
+                calendarGrid.innerHTML = '';
+
+                // Add day headers
+                const dayHeaders = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+                dayHeaders.forEach(day => {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day header';
+                    dayElement.textContent = day;
+                    calendarGrid.appendChild(dayElement);
+                });
+
+                // Add calendar days
+                const currentDate = new Date(startDate);
+                for (let i = 0; i < 42; i++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'calendar-day';
+                    dayElement.textContent = currentDate.getDate();
+
+                    if (currentDate.getMonth() !== month) {
+                        dayElement.classList.add('other-month');
+                    }
+
+                    if (currentDate.toDateString() === today.toDateString()) {
+                        dayElement.classList.add('today');
+                    }
+
+                    calendarGrid.appendChild(dayElement);
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+            }
+
+            toggleTheme() {
+                const body = document.body;
+                const currentTheme = body.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                body.setAttribute('data-theme', newTheme);
+                
+                const themeToggle = document.getElementById('themeToggle');
+                themeToggle.textContent = newTheme === 'dark' ? '🌓' : '☀️';
+            }
+
+            addTask() {
+                const taskInput = document.getElementById('taskInput');
+                const text = taskInput.value.trim();
+                
+                if (!text) return;
+
+                const task = {
+                    id: Date.now(),
+                    text: text,
+                    completed: false,
+                    createdAt: new Date(),
+                    category: 'personal'
+                };
+
+                this.tasks.unshift(task);
+                taskInput.value = '';
+                this.render();
+            }
+
+            toggleTask(id) {
+                this.tasks = this.tasks.map(task => 
+                    task.id === id ? { ...task, completed: !task.completed } : task
+                );
+                this.render();
+            }
+
+            deleteTask(id) {
+                this.tasks = this.tasks.filter(task => task.id !== id);
+                this.render();
+            }
+
+            formatDate(date) {
+                return date.toLocaleDateString('en-US', { 
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+            }
+
+            render() {
+                const taskList = document.getElementById('taskList');
+                
+                // Update counts
+                document.getElementById('allCount').textContent = this.tasks.length;
+                document.getElementById('personalCount').textContent = 
+                    this.tasks.filter(t => t.category === 'personal').length;
+                document.getElementById('workCount').textContent = 
+                    this.tasks.filter(t => t.category === 'work').length;
+
+                if (this.tasks.length === 0) {
+                    taskList.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📝</div>
+                            <div>No tasks yet. Add one above to get started!</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                taskList.innerHTML = this.tasks.map(task => `
+                    <div class="task-item ${task.completed ? 'completed' : ''}">
+                        <div class="task-header">
+                            <div class="task-checkbox ${task.completed ? 'checked' : ''}" 
+                                 onclick="app.toggleTask(${task.id})">
+                                ${task.completed ? '✓' : ''}
+                            </div>
+                            <div class="task-content">
+                                <div class="task-text">${this.escapeHtml(task.text)}</div>
+                                <div class="task-meta">
+                                    <div class="task-date">${this.formatDate(task.createdAt)}</div>
+                                    <div class="task-tag">#${task.category}</div>
+                                </div>
+                            </div>
+                            <div class="task-actions">
+                                <button class="action-btn delete-btn" onclick="app.deleteTask(${task.id})">
+                                    ×
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        // Initialize the app
+        const app = new TaskFlowApp();
+    </script>
+</body>
+</html>
